@@ -1,9 +1,9 @@
 .git
 .github
-.azure
+.gitignore
+README.md
+node_modules
 __pycache__
-*.py[cod]
-.pytest_cache
-.venv
-venv
-tests
+*.pyc
+dist
+.env

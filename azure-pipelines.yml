@@ -16,7 +16,7 @@ pool:
   vmImage: ubuntu-latest
 
 variables:
-  imageRepository: 'viedsa/fastapi-items-api-3'
+  imageRepository: 'viedsa/fastapi-items-api-4'
   dockerRegistryServiceConnection: 'dockerhub-service-connection'
   dockerfilePath: '$(Build.SourcesDirectory)/Dockerfile'
 

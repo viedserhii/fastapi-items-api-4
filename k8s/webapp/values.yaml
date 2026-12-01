@@ -1,0 +1,71 @@
+namespace: webapp-lab
+
+backend:
+  replicaCount: 2
+
+  image:
+    repository: viedsa/fastapi-items-api-4
+    tag: latest
+    pullPolicy: IfNotPresent
+
+  service:
+    type: ClusterIP
+    port: 8080
+
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+
+frontend:
+  replicaCount: 2
+
+  image:
+    repository: viedsa/fastapi-items-api-4-frontend
+    tag: 1.1.0
+    pullPolicy: IfNotPresent
+
+  service:
+    type: ClusterIP
+    port: 80
+
+migration:
+  image:
+    repository: viedsa/fastapi-items-api-4-migration
+    tag: latest
+    pullPolicy: IfNotPresent
+
+postgres:
+  image:
+    repository: postgres
+    tag: "16-alpine"
+
+  database: items
+  username: postgres
+  password: postgres
+
+  service:
+    port: 5432
+
+  storage:
+    size: 1Gi
+
+ingress:
+  enabled: true
+  className: nginx
+  host: webapp.lab.test
+
+serviceAccount:
+  create: true
+  automount: true
+  annotations: {}
+  name: ""
+
+httpRoute:
+  enabled: false
+
+autoscaling:
+  enabled: false
