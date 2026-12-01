@@ -9,7 +9,6 @@ function App() {
 
     async function loadItems() {
         setLoading(true);
-
         try {
             const response = await fetch("/api/items");
 
